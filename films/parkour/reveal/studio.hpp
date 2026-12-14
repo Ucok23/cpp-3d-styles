@@ -183,3 +183,4 @@ struct Studio {
     }
 };
 }
+#include "../src/ext_float.hpp"

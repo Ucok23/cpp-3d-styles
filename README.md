@@ -51,6 +51,20 @@ Already have a look in mind? Pick a clip in the [viewer](https://cpp-3d-styles.p
 
 [Agent instructions](AGENTS.md) · [Render a frame yourself](docs/maintainers.md#render-a-frame-yourself)
 
+## Linux
+
+The style studies, the [wet enamel example](examples/wet-enamel/), and Parkour’s CPU picture build on Linux. Install Python 3.9 or later, a C++20 compiler, and FFmpeg with libx264 and ffprobe.
+
+```sh
+sudo apt install g++ clang ffmpeg python3
+```
+
+Build scripts use `$CXX` when it is set. Otherwise they use `clang++`, then `g++`. One compiler is enough. On macOS the same scripts still pass the original flags through to the compiler.
+
+Shots that need Apple Core Graphics, Core Text, or Metal stop with an explanation instead of a compiler error. That covers some Night Shift cameras and some shots in Twelve Steps from the Sea. The style library, Parkour’s picture and breakdown, Night Shift’s conductor preview and film 19, and Twelve Steps shots 03, 09, 11, 12b, and 15 do not need those frameworks.
+
+`bash run.sh --control` compares one property for studies 1–500. Later studies, including 503, do not have that flag. Change the scene in a copy and compare the two prints.
+
 ## Licence
 
 The [MIT licence](LICENSE) covers the code, viewer, skill, recipes, examples, documentation and [original films, frames and soundtracks](films/README.md#licence). Include the copyright and permission notice when distributing copies or substantial portions. Third-party material, including Apple’s footage and audio, is excluded.

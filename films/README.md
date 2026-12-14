@@ -10,6 +10,8 @@ The [630 style studies](https://cpp-3d-styles.petergostev.chatgpt.site/) are six
 
 Night Shift shares its [render tools](night-shift/tools/) and [optical finish](night-shift/common/) across the series. The other two projects each build from their own directory. The [style library](../skills/code-to-video-cpp/library/) has a separate numbering system.
 
+On Linux, set `CXX` or leave it unset to use clang++ or g++. Parkour’s picture builds on the CPU. Night Shift’s conductor preview and film 19, and Twelve Steps shots 03, 09, 11, 12b, and 15, build there too. Cameras that need Core Graphics, Core Text, or Metal stop with an explanation. See [Linux](../README.md#linux).
+
 ## Licence
 
 The [MIT licence](LICENSE) covers the source and documentation here. For this grant, “Software” also includes the following original works, including copies distributed in GitHub Releases.

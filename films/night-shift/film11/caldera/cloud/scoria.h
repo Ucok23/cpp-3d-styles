@@ -7,7 +7,7 @@ namespace vesuvio {
 // Only absorption and a local ratio of incident light are tabulated.
 struct Scoria{
     static constexpr int W=128,N=W+1,P=N*N;
-    using Pair=float __attribute__((ext_vector_type(2)));
+    using Pair=cxxext::Float2;
     vector<Pair> f;
     static inline vec noiseAt(V p,int period,int seed){
         int i=floorf(p.x),j=floorf(p.y),k=floorf(p.z),m=period-1;

@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
-import argparse, hashlib, json, os, re, subprocess as sp, tempfile, sys
+import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
+
+def cxx_bin():
+    """Prefer $CXX, then clang++, then g++."""
+    cxx = os.environ.get("CXX")
+    if not cxx:
+        cxx = "clang++" if shutil.which("clang++") else "g++" if shutil.which("g++") else ""
+    ok = os.access(cxx, os.X_OK) if cxx and os.sep in cxx else bool(cxx and shutil.which(cxx))
+    if not ok:
+        sys.exit("Need clang++ or g++. Set CXX to a C++20 compiler.")
+    return cxx
 from pathlib import Path as P
 
 # PORTABLE_STUDY_V2
@@ -57,7 +67,7 @@ base=['ffmpeg','-hide_banner','-nostdin','-loglevel','error','-y','-filter_threa
 with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
     tmp=P(temp)
     if solo:
-        sp.run(['clang++','-O3','-std=c++20','-I',str(folder),str(solo),'-o',str(tmp/'single')],cwd=root,env=env,check=True)
+        sp.run([cxx_bin(),'-O3','-std=c++20','-I',str(folder),str(solo),'-o',str(tmp/'single')],cwd=root,env=env,check=True)
         exe=[str(tmp/'single')]
     else:
         sp.run(['bash','build.sh'],cwd=folder,env=env,check=True)

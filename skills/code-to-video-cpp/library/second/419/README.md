@@ -2,7 +2,7 @@
 
 The cuckoo lands on the moving rail. Change the puppet in `warbler.hpp` and the spring in `exposure.hpp`. Keep the fibre pass in `lens.hpp` on take a.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 84
     bash run.sh

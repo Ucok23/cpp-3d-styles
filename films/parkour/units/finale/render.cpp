@@ -4,7 +4,7 @@
 namespace film {
 using performance::Pose;
 struct Vertex { V p,c; };
-using Quad=F __attribute__((ext_vector_type(4)));
+using Quad=cxxext::Float4;
 struct Pixel {V c{};F depth=-9999;};
 struct Camera {
  int w,h,f,ox,oy,width,height,ss,W,H;F pixel;

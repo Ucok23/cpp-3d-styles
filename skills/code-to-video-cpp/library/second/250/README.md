@@ -2,7 +2,7 @@
 
 The rising umbrella reveals the open case. Change the handoff in `night.hpp` and `grip.hpp`, the canopy in `rain.hpp` and the street in `road.hpp`. Keep road triangles clear of the camera plane.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 86
     bash run.sh

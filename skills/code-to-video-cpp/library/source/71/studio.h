@@ -13,6 +13,12 @@
 using std::vector;
 using std::min;
 using std::max;
+// Apple Clang provides abs(float). libstdc++'s global abs takes int, which
+// would truncate these calls. The overload is the same fabs the Mac build uses.
+#if !defined(__APPLE__)
+inline float abs(float v){return fabsf(v);}
+inline double abs(double v){return fabs(v);}
+#endif
 constexpr float pi=3.14159265359f, tau=2*pi;
 const bool control=std::getenv("STUDY_CONTROL") && std::atoi(std::getenv("STUDY_CONTROL"))!=0;
 inline float sq(float t){return t*t;}

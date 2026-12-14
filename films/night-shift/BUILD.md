@@ -14,7 +14,7 @@ python3 tools/studio.py 08 --list
 For rendering, use Python 3.11 or later, a C++20 compiler, FFmpeg with libx264 and AAC, and ffprobe on your path. The Python tools use the standard library.
 
 - **Apple Silicon Mac** — Install the Xcode Command Line Tools with `xcode-select --install` if needed. This is the build environment for all 13 films. Many cameras use CoreGraphics, CoreText and the fonts on the Mac. The score programs use local ad hoc signing with `codesign`. No developer account is needed.
-- **Linux** — Try the conductor below or [The Battle of the Ford](film19/). The conductor shot and the camera and score checks for film 19 have run on Debian with g++ 12 and FFmpeg 5.1. Other shots in film 08 use Apple frameworks. For the portable builds the tools use g++ by default. Set `CXX` to a different C++20 compiler if needed.
+- **Linux** — Try the conductor below or [The Battle of the Ford](film19/). The conductor shot and the camera and score checks for film 19 have run on Debian with g++ 12 and FFmpeg 5.1. Other shots in film 08 use Apple frameworks and stop with an explanation instead of a compiler error. For the portable builds the tools use g++ by default. Set `CXX` to a different C++20 compiler if needed. `shasum` is not required; the ash cache accepts `sha256sum`.
 
 ## See one frame, then play the shot
 

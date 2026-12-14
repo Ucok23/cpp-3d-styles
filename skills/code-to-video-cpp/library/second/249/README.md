@@ -2,7 +2,7 @@
 
 The blade cuts through the reflection. Edit the boat and river in `shapes.hpp` and `reach.hpp`. In `a.hpp`, the mirrored view and moving blade steer the brushstrokes.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 72
     bash run.sh

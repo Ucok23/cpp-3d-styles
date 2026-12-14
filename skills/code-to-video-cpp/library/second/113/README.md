@@ -2,7 +2,7 @@
 
 The cymbals tumble in sequence. In `brass.hpp`, edit the hit times and `play()` for the drummer, or `machine()` for the moving mechanism. `varnish.inc` finishes the print.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 115
     bash run.sh

@@ -7,7 +7,7 @@ Dense red and yellow vinyl against a turquoise sea, with pearly whites that run 
 ## Reproduce study 575
 
 This folder contains the complete scene. Inspect the C++ source and build script
-before running it. Use Bash, Python 3, clang++ with C++20, FFmpeg with libx264
+before running it. Use Bash, Python 3, clang++ or g++ with C++20, FFmpeg with libx264
 and ffprobe. No downloaded assets or network services are needed.
 
     ./run.sh --preview 31

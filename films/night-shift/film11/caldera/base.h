@@ -124,3 +124,4 @@ template <typename T>struct Image{
 using Pic=Image<V>;
 using Mask=Image<float>;
 inline float gaussian(float q){return expf(-q*q);}
+#include "../../common/ext_float.hpp"

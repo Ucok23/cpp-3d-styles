@@ -2,7 +2,7 @@
 
 The tusk catches the grapefruit. Adjust the fruit, walrus and dents together in `grapefruit.hpp`. The loop in `studio.cpp` holds each pose for two frames.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 72
     bash run.sh

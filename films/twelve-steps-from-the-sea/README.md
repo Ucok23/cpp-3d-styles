@@ -39,7 +39,7 @@ In [market/weather.h](market/weather.h), look for `int fabric=mat({UMBRELLA`. Tr
 
 ## Rebuild the whole film
 
-The full production runs on an Apple Silicon Mac with Metal ray tracing, Core Text and Core Graphics. Linux can render shots **03, 09, 11, 12b and 15** with `tools/preview.py`. You can also [build the soundtrack](score/README.md) separately. Compiler differences can change details such as the placement of fruit and the pattern of rain.
+The full production runs on an Apple Silicon Mac with Metal ray tracing, Core Text and Core Graphics. Linux can render shots **03, 09, 11, 12b and 15** with `tools/preview.py`. The other shots stop with an explanation when their build asks for Metal, Core Text, or Core Graphics. You can also [build the soundtrack](score/README.md) separately. Compiler differences can change details such as the placement of fruit and the pattern of rain.
 
 On the Mac, run the following from this directory to test all 20 shots and render a small MP4 with sound.
 

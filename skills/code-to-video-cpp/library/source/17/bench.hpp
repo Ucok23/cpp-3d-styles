@@ -96,3 +96,4 @@ struct Raster{
   return max(.15f,1-o*.145f);
  }
 };
+#include "ext_float.hpp"

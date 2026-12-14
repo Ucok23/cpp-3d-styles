@@ -1,0 +1,23 @@
+name: Linux
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install a C++20 compiler and FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y g++ clang ffmpeg python3
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Compile the studies and render preview frames
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tools/linux_smoke.py --width 256

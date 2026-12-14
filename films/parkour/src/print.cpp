@@ -9,7 +9,7 @@ namespace camera {
 using namespace pk;
 using Byte=unsigned char;
 using Bytes=vector<Byte>;
-using Q=float __attribute__((ext_vector_type(4)));
+using Q=cxxext::Float4;
 inline Q rgb(float x,float y,float z,float a=1){return Q{x,y,z,a};}
 inline Q sample(const Byte* p){float a=p[3]*(1.f/255.f);return rgb(p[0]*a,p[1]*a,p[2]*a,a);}
 inline Q over(Q below,Q above){return above+below*(1-above.w);}

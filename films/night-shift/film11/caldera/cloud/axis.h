@@ -37,7 +37,7 @@ inline float headwind(float x,float t){
     return (.45f*shear(u,t)-channel(u,t)-x*upflow.x-23.f)/upflow.z;
 }
 
-using vec=float __attribute__((ext_vector_type(4)));
+using vec=cxxext::Float4;
 inline vec v4(V a,float k=0){return {a.x,a.y,a.z,k};}
 inline V v3(vec u){return {u[0],u[1],u[2]};}
 template<typename T>inline T blend(T a,T b,float f){return a+(b-a)*f;}
