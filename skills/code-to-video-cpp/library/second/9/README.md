@@ -2,7 +2,7 @@
 
 The bill presses the jewel. Edit the rig, shutters and moving projection in `clock.hpp`, the dust in `air.inc` and the shutter samples in `exposure.inc`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 44
     bash run.sh

@@ -10,6 +10,7 @@
 #include <limits>
 #include <utility>
 #include <vector>
+#include "../../common/ext_float.hpp"
 
 // A small embroidery workroom.  The drawing primitives are lengths of wool,
 // not filled shapes.  The cutting of the lengths takes place in motif space,
@@ -104,7 +105,7 @@ struct X{
     float scale() const{return len(u);}
     V inverse(V p)const{V d=p-o;float s=1/norm2(u);return {dot(d,u)*s,dot(d,v)*s};}
 };
-using C = float __attribute__((ext_vector_type(4)));
+using C = cxxext::Float4;
 inline C rgb(unsigned c){return C{float((c>>16)&255),float((c>>8)&255),float(c&255),0};}
 inline C mix(C a,C b,float u){return a+(b-a)*u;}
 inline C tint(C c,float f){return c*(1-f)+C{248,229,177,0}*f;}

@@ -264,3 +264,4 @@ inline void Face::ear(Mesh&m,F side)const{
  },side<0);
 }
 } // namespace
+#include "../../src/ext_float.hpp"

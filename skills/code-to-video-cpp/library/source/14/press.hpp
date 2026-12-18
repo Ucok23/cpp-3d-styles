@@ -82,7 +82,8 @@ struct Print {
    return o+rz(v,obj.a)+Z*zz;
   };
   // The rolling O has a circular outside and the narrow counter of a Scotch Roman.
-  auto band=[&](float w,float e,float a,float W,float E,float A,int mat,float nz,float nn,int start=0,int end=n){
+  auto band=[&](float w,float e,float a,float W,float E,float A,int mat,float nz,float nn,int start=0,int end=-1){
+   if(end<0) end=n;
    for(int i=start;i<end;i++){
     float t=i*tau/n,u=(i+1)*tau/n;
     V p=pt(t,w,e,a),q=pt(u,w,e,a),v=pt(u,W,E,A),b=pt(t,W,E,A);

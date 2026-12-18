@@ -2,7 +2,7 @@
 
 One eye passes behind a crest. Edit the tiger in `body.hpp` and `fur.hpp`. The split view in `camera.hpp` uses the projected horizon, with separate depth buffers for the water sheets in `delta.hpp`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 118
     bash run.sh

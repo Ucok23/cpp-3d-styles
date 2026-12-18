@@ -16,4 +16,8 @@ For a new film, start with the [Code to Video (C++) skill](skills/code-to-video-
 
 Stop at the requested step. Keep the catalogue, viewer and unrelated media out of context. With file access alone, read `skills/code-to-video-cpp/library/recipes/503.json` for the chosen number.
 
+## Linux
+
+Dependencies are Python 3.9 or later, g++ or clang++ with C++20, and FFmpeg with libx264 and ffprobe. Build scripts honour `$CXX`, then `clang++`, then `g++`. The style studies, the wet-enamel example, and Parkour’s CPU picture build here. Apple Core Graphics, Core Text, and Metal shots stop with an explanation. `bash run.sh --control` is for studies 1–500. Study 503 does not accept it. See the Linux section in [README.md](README.md).
+
 [Repository maintenance](docs/maintainers.md)

@@ -2,7 +2,7 @@
 
 The plucked string carries a knot of light. Change the wave impulse in `tank.hpp`, the harp in `scene.hpp` or the glow in `photo.hpp`. Seeking replays the simulation up to the requested frame.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 114
     bash run.sh

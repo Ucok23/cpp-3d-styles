@@ -8,7 +8,7 @@ struct Cut{
  vector<Plane> p;
  vector<array<V,3>> tr;
  vector<V> normals;
- using Quad = float __attribute__((ext_vector_type(4)));
+ using Quad = cxxext::Float4;
  struct Clips{Quad x,y,z,h;};
  vector<Clips> slices;
  Cut(){
@@ -52,8 +52,8 @@ struct Cut{
   Quad best=0,idx=0,id={0,1,2,3};
   for(auto f:slices){
    Quad dist=f.h-(o.x*f.x+o.y*f.y+o.z*f.z);
-   Quad rate=(d.x*f.x+d.y*f.y+d.z*f.z)/__builtin_elementwise_max(dist,Quad(.000001f));
-   idx=rate>best?id:idx;best=__builtin_elementwise_max(rate,best);id+=4;
+   Quad rate=(d.x*f.x+d.y*f.y+d.z*f.z)/cxxext::lane_max(dist,Quad(.000001f));
+   idx=cxxext::lane_gt_sel(rate,best,id,idx);best=cxxext::lane_max(rate,best);id+=4;
   }
   int j=best[0]>best[1]?0:1,k=best[2]>best[3]?2:3;if(best[k]>best[j])j=k;
   N=p[(int)idx[j]].n;return 1/best[j];

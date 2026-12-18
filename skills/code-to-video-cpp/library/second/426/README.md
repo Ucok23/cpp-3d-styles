@@ -2,7 +2,7 @@
 
 The camera drops to headlamp height as the town unfolds. Adjust the timing in `direct.hpp`, the terrace hinges in `valley.hpp`, the buildings in `town.hpp` or the train in `engine.hpp`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 82
     bash run.sh

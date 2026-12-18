@@ -14,7 +14,11 @@ done
   do
     if [ -x "$unit/render" ]; then
       printf '# '
-      shasum -a 256 "$unit/render"
+      if command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "$unit/render"
+      else
+        sha256sum "$unit/render"
+      fi
     fi
   done
   cat <<'LAUNCHER'

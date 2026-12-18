@@ -7,7 +7,7 @@ One product gives way to a shallow fan of identical forms in three finishes. Dar
 ## Reproduce study 622
 
 This folder contains the complete scene. Inspect the C++ source and build script
-before running it. Use Bash, Python 3, clang++ with C++20, FFmpeg with libx264
+before running it. Use Bash, Python 3, clang++ or g++ with C++20, FFmpeg with libx264
 and ffprobe. No downloaded assets or network services are needed.
 
     ./run.sh --preview 132

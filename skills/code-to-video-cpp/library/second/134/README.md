@@ -2,7 +2,7 @@
 
 The sign turns and the queue splits. Edit the gate mechanism in `airport.hpp`, the passengers in `crowd.hpp` and the camera in `shot.cpp`. Frame 128 shows the last traveller slipping through the doors.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 55
     bash run.sh

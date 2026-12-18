@@ -6,7 +6,7 @@ namespace study {
 void stairCut(int f,int w,int h,unsigned char* rgb);
 void flyCut(int f,int w,int h,unsigned char* rgb,V focus);
 struct MaterialEdit {
-    using Light=float __attribute__((ext_vector_type(4)));
+    using Light=cxxext::Float4;
     std::vector<Light> body;
     int left=0,top=0,stride=0,bottom=0;
     float px=1;

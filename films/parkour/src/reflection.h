@@ -1,6 +1,7 @@
 #pragma once
 // Virtual second view of the runner in the lamination. It shares the
 // geometry and camera of the ledge unit and reads no image or video.
+#include "ext_float.hpp"
 #include "jeans.h"
 namespace lobby {
 #include "../units/descent/camera.inc"
@@ -11,7 +12,7 @@ namespace architecture {
 namespace camera {
 using namespace pk;
 struct Reflection {
- using Four=float __attribute__((ext_vector_type(4)));
+ using Four=cxxext::Float4;
  static void bounce(int f,Pose&p,int w,int h,unsigned char* bg){
   bool door=(f>=133&&f<=149);
   if(!door&&(f<257||f>321))return;

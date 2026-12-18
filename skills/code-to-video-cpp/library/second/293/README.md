@@ -2,7 +2,7 @@
 
 The coloured patches align above the pool. In `air.cpp`, edit the gust in `Bundle::drape` and the overlap in `Bundle::entrain`. The transparency pass in `loom.hpp` preserves individual samples along the stitched edges.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 74
     bash run.sh

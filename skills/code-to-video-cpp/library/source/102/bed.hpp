@@ -1,4 +1,5 @@
 #pragma once
+#include <cstring>
 // A thin plane-strain cell, seen through the front retaining glass.
 // Constraint impulses are measured before frictional projection. The same state drives the light paths.
 namespace grain {

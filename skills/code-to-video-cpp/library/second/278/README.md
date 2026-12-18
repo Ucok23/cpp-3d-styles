@@ -2,7 +2,7 @@
 
 The younger sister gives away the joke. Adjust the glance and smile in `sisters.hpp`, the eyelids and hair in `portraiture.hpp` or the moving light in `projection.hpp`. Keep `FINE=1` for the original 3 × 3 sampling.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 82
     bash run.sh

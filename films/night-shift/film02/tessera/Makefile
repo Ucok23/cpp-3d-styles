@@ -1,5 +1,9 @@
 # Local edit loop. Production builds also start clean with sh build.sh.
-CXX := clang++
+# $CXX wins. Otherwise clang++, then g++.
+CXX ?= $(shell command -v clang++ >/dev/null 2>&1 && echo clang++ || echo g++)
+ifneq ($(shell uname -s),Darwin)
+$(error This camera uses Apple Core Text and Core Graphics. It builds on macOS. See README.md under Linux.)
+endif
 D := .objects
 O := $(addprefix $(D)/,camera.o atelier.o hotel.o render.o geometry.o)
 CXXFLAGS := -std=c++17 -O3 -ffast-math -fno-math-errno -DNDEBUG -I../lobby -MMD -MP

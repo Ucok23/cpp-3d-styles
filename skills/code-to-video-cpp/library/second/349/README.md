@@ -2,7 +2,7 @@
 
 The iris clicks shut. Change the blade mechanism in `optics.inc`, the shell and gold ornaments in `inlay.inc` or the reflections in `iris.inc`. The fast detent uses four shutter samples in `run.cpp`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 102
     bash run.sh

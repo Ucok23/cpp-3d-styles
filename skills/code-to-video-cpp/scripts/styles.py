@@ -697,7 +697,7 @@ Use recipe.json for the measurements, tests and the new-subject prompt. The stil
 
 ## Reproduce
 
-Use Python 3, a C++20 compiler (clang++), FFmpeg with libx264 and ffprobe on the path.
+Use Python 3, a C++20 compiler (clang++ or g++, or set CXX), FFmpeg with libx264 and ffprobe on the path.
 Run the following from this directory. The diagnostic frame is zero based.
 
     bash run.sh --preview {x["recipe"]["frame"]}

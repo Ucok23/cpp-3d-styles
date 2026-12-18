@@ -17,7 +17,7 @@ python3 styles.py code 503
 python3 styles.py extract 503 ./study-503
 ```
 
-To render the frame where the tram crosses the stripes, use Bash, a C++20 compiler (`clang++`) and FFmpeg with `ffprobe` and `libx264`.
+To render the frame where the tram crosses the stripes, use Bash, a C++20 compiler (`clang++` or `g++`, or set `CXX`) and FFmpeg with `ffprobe` and `libx264`. On Linux, `sudo apt install g++ clang ffmpeg python3` is enough for the studies. Shots that need Apple frameworks are described in the [Linux section of the README](../README.md#linux).
 
 ```sh
 cd study-503

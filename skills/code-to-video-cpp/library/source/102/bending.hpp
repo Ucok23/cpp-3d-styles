@@ -1,4 +1,5 @@
 #pragma once
+#include <cstring>
 // Two Euler-Bernoulli beams, implicit integration. The only external load is a rope on the lower lip.
 namespace ply {
 constexpr int N=55,DOF=N*2;

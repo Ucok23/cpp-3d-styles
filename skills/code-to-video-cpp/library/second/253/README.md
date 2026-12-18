@@ -2,7 +2,7 @@
 
 The strip lights bend around the spinning hub. Edit the metalwork in `shot.cpp`, the chain and gearing in `drive.hpp` or the deceleration and shutter samples in `lighting.hpp`. Frame 91 shows the entire track bike.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 9
     bash run.sh

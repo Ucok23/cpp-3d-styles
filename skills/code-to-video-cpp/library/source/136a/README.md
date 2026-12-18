@@ -7,7 +7,7 @@ Bare paper holds the pale branching forms of the specimen inside a brushy field 
 ## Reproduce study 541
 
 This folder contains the complete scene. Inspect the C++ source and build script
-before running it. Use Bash, Python 3, clang++ with C++20, FFmpeg with libx264
+before running it. Use Bash, Python 3, clang++ or g++ with C++20, FFmpeg with libx264
 and ffprobe. No downloaded assets or network services are needed.
 
     ./run.sh --preview 140

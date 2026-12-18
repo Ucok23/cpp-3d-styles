@@ -8,7 +8,7 @@ The C++ renders the picture on the CPU. You can build both the full-colour cut a
 
 ## See the difference in five frames
 
-Tested on an Apple Silicon Mac with the Xcode Command Line Tools, Python 3, FFmpeg and ffprobe. The stills need no Python packages. For movies use FFmpeg with libx264. The largest stacked export also needs 10-bit libx265 and the titles use macOS CoreText.
+Tested on an Apple Silicon Mac with the Xcode Command Line Tools, Python 3, FFmpeg and ffprobe, and on Linux with g++ or clang++. The stills need no Python packages. For movies use FFmpeg with libx264. The largest stacked export also needs 10-bit libx265 and the titles use macOS CoreText. `sh build.sh` and `sh reveal/build.sh` build the CPU picture on Linux. The comparison titles still need Core Text.
 
 From the repository root, run the following. Stay in this directory for the remaining commands.
 

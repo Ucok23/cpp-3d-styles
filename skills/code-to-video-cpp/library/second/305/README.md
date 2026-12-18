@@ -2,7 +2,7 @@
 
 The fox leaps clear of the breaking bridge. Edit the stride in `shot.cpp`, the planks in `span.hpp` and the wave in `breaker.hpp`. The wood grain and offset colour impressions come from `block.hpp`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 85
     bash run.sh

@@ -7,7 +7,7 @@ A pattern of leaves bends over a rounded jug, opens into a pool of light and sof
 ## Reproduce study 589
 
 This folder contains the complete scene. Inspect the C++ source and build script
-before running it. Use Bash, Python 3, clang++ with C++20, FFmpeg with libx264
+before running it. Use Bash, Python 3, clang++ or g++ with C++20, FFmpeg with libx264
 and ffprobe. No downloaded assets or network services are needed.
 
     ./run.sh --preview 91

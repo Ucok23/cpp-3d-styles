@@ -2,7 +2,7 @@
 
 The last bow comes free. Edit the cord and its release in `flight.hpp`, the pigment trail in `wake.hpp` and the wet edge in `wash.hpp`.
 
-Use Bash, clang++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
+Use Bash, clang++ or g++ with C++20, FFmpeg with libx264 and ffprobe. Run either command inside this folder.
 
     bash run.sh --preview 47
     bash run.sh

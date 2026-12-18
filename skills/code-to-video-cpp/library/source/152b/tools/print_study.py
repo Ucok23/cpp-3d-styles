@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """Rebuild a Style atlas example or encode one adapted C++ shot. Paths are relative to the extracted project."""
-import argparse, hashlib, json, os, re, subprocess as sp, tempfile, sys
+import argparse, hashlib, json, os, re, shutil, subprocess as sp, tempfile, sys
+
+def cxx_bin():
+    """Prefer $CXX, then clang++, then g++."""
+    cxx = os.environ.get("CXX")
+    if not cxx:
+        cxx = "clang++" if shutil.which("clang++") else "g++" if shutil.which("g++") else ""
+    ok = os.access(cxx, os.X_OK) if cxx and os.sep in cxx else bool(cxx and shutil.which(cxx))
+    if not ok:
+        sys.exit("Need clang++ or g++. Set CXX to a C++20 compiler.")
+    return cxx
 from pathlib import Path as P
 
 # PORTABLE_STUDY_V2
@@ -9,7 +19,7 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('id', choices=['152b'])
 p.add_argument('--preview',help='Comma-separated frame numbers for PNG proofs')
 p.add_argument('--width',type=int,default=1024,help='Width divisible by 32. Height follows 16:9.')
-p.set_defaults(control=False)
+p.add_argument('--control', action='store_true', help='Not available for this study')
 p.add_argument('--crf',type=int,help='x264 quality, 0 to 51. Lower gives larger files.')
 p.add_argument('--start',type=int,default=0,help='First frame for a movie, numbered from zero')
 p.add_argument('--frames',type=int,default=144,help='Frames to draw at 24 fps. Update the C++ timing for longer shots.')
@@ -17,6 +27,7 @@ p.add_argument('--output',type=P,help='New MP4 for an adapted scene, relative to
 p.add_argument('--title',help='Title for the new MP4. Defaults to the output stem.')
 p.add_argument('--solo',type=P,help='Compile one new C++20 file with its own main(width, height, first, count) command line')
 a=p.parse_args()
+if a.control: p.error('This study has no --control comparison. Studies 1-500 accept --control. Change this scene in a copy and compare the prints.')
 if not re.fullmatch(r'\d{2,3}[a-d]',a.id):p.error('Use a study code such as 67a.')
 u=a.id[:-1]
 letter=a.id[-1]
@@ -57,7 +68,7 @@ base=['ffmpeg','-hide_banner','-nostdin','-loglevel','error','-y','-filter_threa
 with tempfile.TemporaryDirectory(dir=out.parent,prefix='.render-') as temp:
     tmp=P(temp)
     if solo:
-        sp.run(['clang++','-O3','-std=c++20','-I',str(folder),str(solo),'-o',str(tmp/'single')],cwd=root,env=env,check=True)
+        sp.run([cxx_bin(),'-O3','-std=c++20','-I',str(folder),str(solo),'-o',str(tmp/'single')],cwd=root,env=env,check=True)
         exe=[str(tmp/'single')]
     else:
         sp.run(['bash','build.sh'],cwd=folder,env=env,check=True)

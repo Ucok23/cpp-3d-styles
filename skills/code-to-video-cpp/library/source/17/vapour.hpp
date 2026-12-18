@@ -4,7 +4,7 @@ namespace kindling {
 struct Fire{
  // An absorbing, emitting volume. The three lobes are swept along
  // delayed trajectories and sampled with an upward advecting noise field.
- using Cell = float __attribute__((ext_vector_type(4)));
+ using Cell = cxxext::Float4;
  static constexpr int nx=171,ny=65,nz=156;
  float dx,dy,dz;
  V o;

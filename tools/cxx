@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Run the C++ compiler named by $CXX, or clang++, or g++.
+
+On macOS the arguments are passed through unchanged. Elsewhere, -mcpu=native
+becomes -march=native, and Apple frameworks or Objective-C sources are refused
+with an explanation instead of a compiler error.
+"""
+import os
+import shutil
+import sys
+
+APPLE = (
+    "This build uses Apple frameworks or Objective-C "
+    "(Core Graphics, Core Text, Metal, or Foundation).\n"
+    "It compiles on macOS with Xcode. There is no Linux fallback for this target.\n"
+    "See README.md under Linux for the studies and shots that build here.\n"
+)
+
+
+def resolve(name):
+    if not name:
+        return None
+    if os.sep in name:
+        return name if os.access(name, os.X_OK) else None
+    return shutil.which(name)
+
+
+def compiler():
+    chosen = os.environ.get("CXX")
+    if chosen:
+        path = resolve(chosen)
+        if not path:
+            sys.exit(f"CXX={chosen} was not found. Set CXX to a C++20 compiler.")
+        return chosen if os.sep in chosen else path
+    for name in ("clang++", "g++"):
+        path = resolve(name)
+        if path:
+            return path
+    sys.exit("Need clang++ or g++. Set CXX to a C++20 compiler.")
+
+
+def apple_only(args):
+    for arg in args:
+        if arg == "-framework" or arg.startswith("-fobjc"):
+            return True
+        if arg.startswith("-"):
+            continue
+        if arg.endswith((".mm", ".m", ".metal")):
+            return True
+    return False
+
+
+def main():
+    cxx = compiler()
+    args = sys.argv[1:]
+    if sys.platform != "darwin":
+        if apple_only(args):
+            sys.stderr.write(APPLE)
+            sys.exit(1)
+        args = ["-march=native" if arg == "-mcpu=native" else arg for arg in args]
+        # Clang rejects brace narrowing that this source already uses. The flag
+        # keeps that conversion and is not added on macOS.
+        if "clang" in os.path.basename(cxx) and "-Wno-c++11-narrowing" not in args:
+            args.append("-Wno-c++11-narrowing")
+    os.execvp(cxx, [cxx, *args])
+
+
+if __name__ == "__main__":
+    main()
