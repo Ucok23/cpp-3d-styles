@@ -52,6 +52,8 @@ Start in [films](../films/). The Hong Kong short and Parkour have their own buil
 
 Run the lightweight tests below after a change. For a native check, run `python3 tools/proof.py 08` in `films/night-shift`, substituting the changed film number. This builds its cameras, renders a frame from each edited shot and synthesises the full score. Use `--all` on a Mac to check the entire collection. Keep build products and finished films out of Git.
 
+For [Sora in C++](../films/sora-in-cpp/README.md), use `python3 tools/film.py --proof` inside its directory. The source ranges and the nine-shot edit live in `shots.json`. Use `python3 tools/extend.py --list` to check the longer ranges and `node music/render.cjs` to rebuild the soundtrack and offline editor. The [release](https://github.com/petergpt/cpp-3d-styles/releases/tag/sora-in-cpp-v1.0.0) contains only the finished C++ pictures and original music alongside the code. Package the source as below using `sora-in-cpp` in place of `night-shift`.
+
 The [Night Shift release](https://github.com/petergpt/cpp-3d-styles/releases/tag/night-shift-v1.0.0) has its own source ZIP and individual MP4s. To package the sources, run the following from the repository root at the release commit. Check the extracted copy, including its licence, before publishing.
 
 ```sh

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; worker-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<title>Music Composer · Session</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--p:#f6f4ee;--ink:#172a2d;--muted:#526263;--accent:#a53616;--rule:#c9cbc5;--navy:#11272b;--aqua:#b8dccc;--lime:#dff68b;--paper:#fffefb}
+*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1170px;width:92%;margin:0 auto;padding:27px 0 45px}
+button,textarea,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:0;background:none;padding:0;font-size:14px;font-weight:600}
+button:hover:not(:disabled){filter:brightness(.91);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #14a1ae;outline-offset:4px}
+[hidden]{display:none!important}.row,.split{display:flex;align-items:center;gap:15px}.split{justify-content:space-between}
+.wrap{flex-wrap:wrap}.mono,time,.tag,.minitag,textarea{font:12px/1.5 ui-monospace,'SFMono-Regular',Consolas,monospace;font-variant-numeric:tabular-nums}.tag,.minitag{text-transform:uppercase;letter-spacing:.09em;font-weight:650;font-size:11px}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px}header svg{color:var(--accent)}
+header #status{color:var(--muted);font-size:13px;max-width:45%;text-align:right}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,5.4vw,70px)/1.06 Georgia,serif;letter-spacing:-.048em;overflow-wrap:anywhere}
+h2{font:normal 27px/1.13 Georgia,serif;letter-spacing:-.02em}
+.hero{padding:29px 0 24px;align-items:flex-end}
+.hero .minitag{color:var(--accent);display:block;margin-bottom:8px}
+.action{background:var(--ink);border-radius:6px;padding:12px 17px;color:white;white-space:nowrap}
+#meta{color:var(--muted);font-size:14px}
+.deck{background:var(--navy);padding:24px;border-radius:13px;color:#fffdf7}
+.play{background:var(--lime);color:var(--navy);border-radius:32px;font-size:16px;padding:12px 23px;min-width:112px}
+.timeline{height:142px;position:relative;overflow:hidden;margin-bottom:14px}
+canvas{display:block;width:100%;height:100%}.seek{margin:0;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.timeline:focus-within{outline:1px solid var(--aqua)}
+time{font-size:14px}.small,.help{color:var(--muted);font-size:13px}
+.deck .small{color:var(--aqua)}
+#mono[aria-pressed=true]{color:var(--lime);text-decoration:underline}
+#markers{padding:13px 0;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:5px 10px}
+#markers button{padding:5px 9px;border-radius:5px;font-weight:530}
+#markers .mono{margin-right:8px;font-size:11px;color:var(--accent)}
+#markers button[aria-current=true]{background:var(--paper);box-shadow:inset 0 0 0 1px #d6d7d2}
+#strip{margin:26px 0 13px}.track,.labels{display:grid;grid-template-columns:173px 85px minmax(80px,1fr) 140px;gap:17px;align-items:center;min-height:57px}
+.labels{min-height:30px;color:var(--muted)}.labels .minitag{font-size:10px}
+.track{border-top:1px solid var(--rule)}
+.track .part{line-height:1.28;overflow-wrap:anywhere;font-size:14px;font-weight:670}
+.part .small{margin-top:2px;display:block;font-size:12px;font-weight:440}
+.track .channel{display:flex;gap:6px}.channel button{background:#e5e6df;border-radius:5px;padding:7px 8px;min-width:37px;font-size:12px}
+.channel .s[aria-pressed=true]{background:#d9ed86}
+.channel .m[aria-pressed=true]{background:#eeaf91}
+.track input[type=range]{min-width:0;flex:1;accent-color:var(--accent);width:100%}
+.track .level{display:flex;gap:6px;align-items:center}
+.level output{width:42px;text-align:right;color:var(--muted)}
+.track .wave{position:relative;height:42px;cursor:pointer}
+.wave .bar{border-left:1.5px solid var(--accent);position:absolute;top:0;bottom:0;pointer-events:none}
+.track.off .wave canvas{opacity:.2}
+.bottom{border-block:1px solid var(--ink);padding:16px 0;margin-top:12px}
+#measurement{color:var(--muted);font-size:12px}
+#reset,#restore,#editbutton{color:var(--accent)}
+#editor,#guide{margin:20px 0 0}
+#guide p{max-width:80ch;margin:10px 0}
+summary{cursor:pointer;font-size:14px;font-weight:640}
+textarea{width:100%;min-height:23rem;resize:vertical;background:#fffefb;border:1px solid var(--rule);padding:15px;border-radius:5px;margin:10px 0}
+select{border:1px solid var(--rule);border-radius:4px;background:var(--paper);padding:8px 20px 8px 9px}
+#error{white-space:pre-wrap;color:#9d270e;margin:15px 0;font-size:14px}
+#loading{color:var(--lime);font:22px/1.4 Georgia;max-width:36ch;padding:27px 0}
+#bar{height:2px;overflow:hidden;margin-top:12px;background:#29494b}
+#bar:before{content:'';display:block;background:var(--lime);height:100%;width:24%;animation:run 1.65s ease-in-out infinite alternate}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(315%)}}
+@media(prefers-reduced-motion:reduce){#bar:before{animation:none;width:100%}}
+@media(max-width:785px){.track,.labels{grid-template-columns:125px 77px 1fr 90px;gap:9px}.level output{display:none}
+  .hero{align-items:flex-start;flex-wrap:wrap;gap:14px}.hero .row{align-self:center}.deck{padding:18px}.timeline{height:120px}.row,.split{gap:11px}}
+@media(max-width:550px){
+ main{width:91%;padding-top:16px}header{padding-bottom:11px}header #status{font-size:11px}header .tag{font-size:10px}
+ .hero{padding:18px 0;display:block}.hero .row{margin-top:15px}.action{font-size:13px;padding:9px 12px}
+ .deck{padding:13px}.timeline{height:102px}.play{min-width:81px;padding:9px 14px;font-size:14px}.deck .row{gap:8px}
+ .deck .split{gap:10px;flex-wrap:wrap}.deck button{font-size:13px}time{font-size:12px}
+ #markers{gap:2px 4px;padding:9px 0}#markers button{font-size:12px;padding:5px 6px}
+ #strip{margin:16px 0 10px}h2{font-size:24px}
+ .track{grid-template-columns:minmax(70px,1fr) 75px minmax(90px,1.5fr);padding:9px 0;gap:8px}
+ .track .level{grid-area:2/1/3/3}.level output{display:inline}.track .wave{grid-column:3;grid-row:1/3;height:62px}
+ .labels{display:none}.bottom{align-items:flex-start;flex-direction:column}.minitag{font-size:10px}
+ .help{font-size:12px}.tag{font-size:10px}#measurement{font-size:11px}
+}
+#library{padding:17px 0 14px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px 18px}
+#library .minitag{color:var(--accent)}#piece{max-width:min(42vw,390px);width:100%;overflow:hidden;text-overflow:ellipsis}
+#next,#previous{font-size:19px;color:var(--accent);display:grid;place-content:center;width:30px;height:36px;flex-shrink:0}
+#library p{line-height:1.45;text-wrap:pretty}#library .row{gap:7px}#unsaved{color:var(--accent)}
+@media(max-width:850px){#library{grid-template-columns:auto 1fr}#piece{max-width:100%;min-width:0}#library p{grid-column:1/-1}}
+@media(max-width:540px){#library{grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 0}#library .row{gap:3px}}
+</style></head>
+<body><main>
+<header class="split"><div class="row"><svg width="37" height="23" viewBox="0 0 39 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4m5-9v14M12 2v20m5-13v6m5-10v14m5-16v18m5-13v8m5-5v2"/></svg><span class="tag">Music Composer</span></div><span id="status" role="status">Starting…</span></header>
+<div id="library" hidden>
+  <label for="piece" class="minitag" id="index">Scorebook</label>
+  <div class="row"><button id="previous" aria-label="Previous score">←</button><select id="piece" aria-label="Choose a score"></select><button id="next" aria-label="Next score">→</button></div>
+  <p class="help" id="about"></p>
+</div>
+<div class="hero split"><div><span id="meta" class="minitag">Local session</span><h1 id="title">Building the recording</h1></div><div class="row"><button id="editbutton">Edit score</button><button class="action" id="download" disabled>↓ Save WAV</button></div></div>
+<div class="deck">
+ <div id="loading">Rendering each instrument from code…<div id="bar"></div></div>
+ <div id="transport" hidden><div class="timeline"><canvas id="wave"></canvas><input class="seek" type="range" min="0" max="10000" value="0" id="seek" aria-label="Seek in recording"></div>
+ <div class="split"><div class="row"><button id="play" class="play">▶ &nbsp;Play</button><button id="start">Restart</button></div><div class="row"><button id="mono" aria-pressed="false">Mono</button><time id="time"></time></div></div></div>
+</div>
+<p id="error" role="alert" hidden></p>
+<div id="markers"></div>
+<div id="tracks" hidden>
+ <div id="strip" class="split"><h2>Parts</h2><button id="reset">Reset mix</button></div>
+ <div class="labels"><span class="minitag">Instrument</span><span class="minitag">Solo · mute</span><span class="minitag">Audio · click to seek</span><span class="minitag">Level · dB</span></div>
+ <div id="rows"></div>
+ <div class="bottom split wrap"><p id="measurement" class="mono"></p><div class="row wrap"><button id="score">↓ Save score</button><button id="savepage">↓ Save session</button></div></div>
+ <p class="help" id="note" style="margin-top:10px">Solo a part to hear it dry. The room has its own fader. Save session keeps your last rendered score and mixer settings in one HTML file. Save score gives you the arrangement alone.</p>
+</div>
+<div id="editor" hidden>
+ <div class="split wrap"><h2>Score</h2><div class="row"><button id="restore">Restore original</button><button id="render" class="action">Render edits</button></div></div>
+ <p class="help" style="margin:10px 0">Edit trusted JavaScript locally. Time is in beats. The next render replaces the mixer settings. Save your code to keep changes. <span id="unsaved" hidden>Edits are waiting to render.</span></p>
+ <textarea id="code" spellcheck="false" aria-label="Score in JavaScript"></textarea>
+</div>
+<details id="guide"><summary>How this session works</summary>
+<p class="help">This file includes the score, instruments and mix engine. Your browser computes the sound offline at 48 kHz. The master waveform and readings describe the original mix of the current render. Each row shows the shape of one part, scaled for visibility.</p>
+<p class="help">Mono is a listening check. WAV export saves the selected stereo balance. If a mixer edit would clip, the export reduces the overall gain. To preserve fader changes in the arrangement, edit the track gains in the score. No edits are sent anywhere.</p>
+</details>
+</main>
+<script type="application/json" id="engine">/*ENGINE*/</script>
+<script type="application/json" id="config">/*SCORE*/</script>
+<script>
+// Offline multitrack playback. One clock schedules all stems, including the room return.
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),el=(tag,text,cls)=>{
+  const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=text;return node;
+};
+const initial=JSON.parse($('config').textContent),engine=JSON.parse($('engine').textContent);
+const book=initial.book,cache=new Map();
+let config=initial,selected=-1;
+// Capture the empty template before inserting track rows or filling the editor.
+const originalPage='<!doctype html>\n'+document.documentElement.outerHTML;
+const sr=48000,limit=(x,a,b)=>Math.max(a,Math.min(x,b));
+const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const show=(id,yes)=>$(id).hidden=!yes;
+const err=e=>{$('error').textContent=e?.message||String(e);show('error',true)};
+const paintState=(node,state)=>node.setAttribute('aria-pressed',String(state));
+const volume=db=>10**(db/20);
+function wav(bus){
+  const n=bus[0].length,file=new ArrayBuffer(44+6*n),v=new DataView(file);
+  function txt(at,s){for(const c of s)v.setUint8(at++,c.charCodeAt(0))}
+  const a=(i,x)=>v.setUint16(i,x,true),b=(i,x)=>v.setUint32(i,x,true);
+  txt(0,'RIFF');b(4,36+n*6);txt(8,'WAVEfmt ');b(16,16);a(20,1);a(22,2);
+  b(24,48000);b(28,288000);a(32,6);a(34,24);txt(36,'data');b(40,n*6);
+  let j=44;
+  for(let i=0;i<n;i++)for(const channel of bus){
+    const u=Math.round(channel[i]*8388607);
+    if(Math.abs(u)>8388607||!Number.isFinite(u))throw Error('Mix exceeds WAV range');
+    v.setUint8(j++,u);v.setUint8(j++,u>>8);v.setUint8(j++,u>>16);
+  }
+  return file;
+}
+function renderInWorker(source,cfg){
+  const {score,variant,mute,solo}=cfg;
+  const options={variant,stems:true,solo,mute,progress:(track,at,count)=>postMessage({track,at,count})};
+  const data=typeof source==='function'?source(helpers(variant)):source;
+  const {mix,parts,report}=render(data,options);
+  const master=wav(mix),out={},buffers=[master];
+  for(const [id,pair] of Object.entries(parts)){
+    out[id]=pair.map(x=>{const a=Float32Array.from(x);buffers.push(a.buffer);return a});
+  }
+  postMessage({report,parts:out,master},buffers);
+}
+let report,parts=[],bytes,sourceText='',worker=null,playing=false,mono=false;
+let context,main,position=0,when=0,frame=0,total=0,markers=[],masterPeaks;
+function begin(code=$('code').value,resumeMix){
+  if(worker){worker.terminate();worker=null}
+  pause();
+  show('error',false);show('loading',true);show('transport',false);show('tracks',false);
+  $('markers').replaceChildren();$('download').disabled=true;
+  $('status').textContent='Building…';$('title').textContent='Rendering the score';
+  $('render').textContent='Render again';$('meta').textContent='Local session';
+  for(const p of parts)p.audio=null;
+  parts=[];bytes=null;report=null;masterPeaks=null;markers=[];
+  $('rows').replaceChildren();show('unsaved',$('code').value!==code);
+  function failed(e){
+    err(e);show('loading',false);show('editor',true);$('title').textContent='Check the score';
+    $('status').textContent='Render stopped';$('render').textContent='Render edits';
+    if(worker)worker.terminate();worker=null;
+  }
+  try{
+    const configString=JSON.stringify({...config,score:undefined});
+    const blob=new Blob([engine,'\n',wav.toString(),'\n',renderInWorker.toString(),
+      '\nconst module={exports:{}},require=()=>{throw Error("Use a standalone score without external imports")};\ntry {\n',code,'\n;renderInWorker(module.exports,',configString,
+      '); } catch (e){postMessage({error:e.message||String(e)})}'],{type:'text/javascript'});
+    const url=URL.createObjectURL(blob);
+    worker=new Worker(url);URL.revokeObjectURL(url);
+    const current=worker;
+    current.onerror=e=>{if(worker===current)failed(e)};
+    current.onmessage=e=>{
+      if(current!==worker)return;
+      if(e.data.track){$('status').textContent='Part '+(e.data.at+1)+' of '+e.data.count+' · '+e.data.track;return}
+      if(e.data.error)return failed(e.data.error);
+      worker.terminate();worker=null;
+      try{sourceText=code;load(e.data,resumeMix);show('unsaved',$('code').value!==code)}catch(error){failed(error)}
+    };
+  }catch(e){failed(e)}
+}
+function audible(p){return !p.mute&&(!parts.some(x=>x.solo)||p.solo)}
+function mixChanged(){return parts.some(p=>p.mute||p.solo||p.db!==0)}
+function apply(){
+  for(const p of parts){
+    const g=audible(p)?volume(p.db):0;
+    if(p.gain&&context)p.gain.gain.setTargetAtTime(g,context.currentTime,.008);
+    p.row.classList.toggle('off',!g);
+    paintState(p.muteButton,p.mute);paintState(p.soloButton,p.solo);
+    p.slider.value=p.db;p.readout.textContent=(p.db>0?'+':'')+p.db.toFixed(1);
+  }
+  $('download').disabled=!parts.some(audible);
+  $('download').textContent=mixChanged()?'↓ Save remix':'↓ Save WAV';
+}
+function markerAt(t){let n=0;while(n+1<markers.length&&t>=markers[n+1].t)n++;return n}
+function now(){return playing?Math.min(total,Math.max(0,context.currentTime-when)):position}
+function cursor(){
+  if(!report)return;
+  const t=now(),pct=100*t/total;
+  $('time').textContent=time(t)+' / '+time(total);
+  $('seek').value=pct*100;
+  const index=markerAt(t);
+  for(const [i,m] of markers.entries())m.node.setAttribute('aria-current',String(i===index));
+  for(const p of parts)p.bar.style.left=pct+'%';
+  drawMain(pct/100);
+  if(playing&&t>=total-.001){pause();position=0;cursor();return}
+  if(playing)frame=requestAnimationFrame(cursor);
+}
+function pause(){
+  position=now();playing=false;cancelAnimationFrame(frame);
+  for(const p of parts)if(p.node){
+    try{p.node.stop()}catch{}p.node.disconnect();p.node=null;p.gain?.disconnect();p.gain=null;
+  }
+  $('play').textContent='▶  Play';
+}
+function play(at=position){
+  if(!report)return;
+  try{
+    pause();
+    if(!context){
+      context=new AudioContext();
+      main=context.createGain();main.connect(context.destination);main.channelCountMode='explicit';main.channelCount=mono?1:2;
+    }
+    if(context.state!=='running')context.resume().catch(err);
+    for(const p of parts){
+      if(!p.audio){
+        p.audio=context.createBuffer(2,p.pair[0].length,sr);
+        p.pair.forEach((ch,c)=>p.audio.copyToChannel(ch,c));
+      }
+      p.node=context.createBufferSource();p.node.buffer=p.audio;p.gain=context.createGain();
+      p.gain.gain.value=audible(p)?volume(p.db):0;p.node.connect(p.gain);p.gain.connect(main);
+    }
+    const t=context.currentTime+.035;
+    at=at>=total?0:limit(at,0,total);
+    when=t-at;playing=true;
+    for(const p of parts)p.node.start(t,at);
+    $('play').textContent='Ⅱ  Pause';cursor();
+  }catch(e){pause();err(e)}
+}
+function seek(t){
+  if(playing&&t<total)play(t);
+  else{pause();position=limit(t,0,total);cursor()}
+}
+function prepare(c){
+  const w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;
+  if(!(w&&h))return null;
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  const ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);
+  return {ctx,w,h};
+}
+function peaks(pair,w){
+  const out=new Float32Array(w),L=pair[0],R=pair[1];
+  let top=1e-6;
+  for(let x=0;x<w;x++){
+    let v=0;
+    for(let i=Math.floor(L.length*x/w),end=Math.floor((x+1)*L.length/w);i<end;i++)v=Math.max(v,Math.abs(L[i]),Math.abs(R[i]));
+    top=Math.max(top,v);out[x]=v;
+  }
+  for(let x=0;x<w;x++)out[x]=Math.sqrt(out[x]/top);
+  return out;
+}
+function drawMain(pct){
+  if(!masterPeaks)return;
+  const {ctx,w,h,y}=masterPeaks;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#416265';ctx.fillRect(0,h*.56,w,1);
+  for(let i=0;i<w;i++){
+    const amp=y[i]*h*.38;
+    ctx.fillStyle=i/w<pct?'#dff68b':'#b8dccc';ctx.fillRect(i,h*.56-amp,1.04,2*amp);
+  }
+  let edge=-1;
+  for(const m of markers){
+    const x=w*m.t/total;ctx.fillStyle='#8ba7a99a';ctx.fillRect(x,16,1,h-16);
+    ctx.font='11px ui-monospace,monospace';
+    if(x>edge&&x<w-35){ctx.fillStyle='#e9f8f2';ctx.fillText(time(m.t),x+3,10);edge=x+46}
+  }
+  ctx.fillStyle='#f79472';ctx.fillRect(pct*w,14,2,h-14);
+}
+function draw(){
+  if(!report)return;
+  const r=prepare($('wave'));
+  if(!r)return;
+  const n=parts[0].pair[0].length;
+  const channels=[new Float32Array(n),new Float32Array(n)];
+  for(const [j,p] of parts.entries()){
+    for(let c=0;c<2;c++)for(let i=0;i<n;i++)channels[c][i]+=p.pair[c][i];
+    const dims=prepare(p.view);if(!dims)continue;
+    const {ctx,w,h}=dims,env=peaks(p.pair,w);
+    ctx.fillStyle='#c9cbc5';ctx.fillRect(0,h/2,w,1);
+    for(const m of markers)ctx.fillRect(w*m.t/total,0,1,h);
+    ctx.fillStyle=['#146057','#ad4622','#58688d','#8c6950'][j%4];
+    for(let x=0;x<w;x++)ctx.fillRect(x,h*.5-.45*h*env[x],1.08,.9*h*env[x]);
+  }
+  masterPeaks={...r,y:peaks(channels,r.w)};drawMain(now()/total);
+}
+function row(id,pair,sound){
+  const box=el('div','','track'),label=el('div',id==='roomFX'?'Room':id,'part');
+  label.append(el('span',sound,'small'));
+  const keys=el('div','','channel'),s=el('button','S','s'),m=el('button','M','m');
+  s.setAttribute('aria-label','Solo '+id);m.setAttribute('aria-label','Mute '+id);
+  keys.append(s,m);
+  const wave=el('div','','wave'),view=el('canvas',''),bar=el('div','','bar');
+  wave.append(view,bar);
+  wave.addEventListener('click',e=>{const r=wave.getBoundingClientRect();seek(total*(e.clientX-r.left)/r.width)});
+  const level=el('div','','level'),slider=el('input',''),readout=el('output','','mono');
+  slider.type='range';slider.min=-24;slider.max=6;slider.step=.5;slider.value=0;slider.setAttribute('aria-label','Level in dB for '+id);
+  level.append(slider,readout);box.append(label,keys,wave,level);$('rows').append(box);
+  const p={id,pair,row:box,solo:false,mute:false,db:0,slider,view,bar,readout,soloButton:s,muteButton:m};
+  s.onclick=()=>{p.solo=!p.solo;if(p.solo)p.mute=false;apply()};
+  m.onclick=()=>{p.mute=!p.mute;if(p.mute)p.solo=false;apply()};
+  slider.oninput=()=>{p.db=Number(slider.value);apply()};
+  return p;
+}
+function load(result,resumeMix){
+  bytes=result.master;report=result.report;total=result.parts[Object.keys(result.parts)[0]][0].length/sr;
+  $('title').textContent=report.title;document.title=report.title+' · Music Composer';
+  $('status').textContent='Ready · rendered on this device';
+  $('meta').textContent=report.tracks.length+' part'+(report.tracks.length===1?'':'s')+'   /   '+Math.round(report.tempo[0].bpm*10)/10+' bpm'+(report.tempo.length>1?' + tempo changes':'')+'   /   48 kHz';
+  show('loading',false);show('transport',true);show('tracks',true);
+  $('rows').replaceChildren();
+  parts=Object.entries(result.parts).map(([id,pair])=>row(id,pair,report.tracks.find(x=>x.id===id)?.kind||'Reflections'));
+  const recalled=resumeMix??(sourceText===config.score?config.mixer:null);
+  if(recalled)for(const p of parts){
+    const saved=recalled[p.id];
+    if(saved){p.solo=!!saved.solo;p.mute=!!saved.mute;p.db=limit(Number(saved.db)||0,-24,6)}
+  }
+  markers=report.sections.map((v,i)=>{
+    const node=el('button',''),t=i===0?0:v.t;
+    node.append(el('span',time(t),'mono'),document.createTextNode(v.name));
+    node.onclick=()=>play(t);$('markers').append(node);return {t,node};
+  });
+  const m=report.metrics;
+  $('measurement').textContent='Master   '+m.lufs.toFixed(1)+' LUFS  ·  '+m.truePeakDb.toFixed(1)+' dBTP  ·  '+m.monoLossDb.toFixed(1)+' dB mono loss';
+  $('render').textContent='Render edits';position=0;apply();draw();cursor();
+}
+function download(content,mime,filename){
+  const a=el('a',''),url=URL.createObjectURL(new Blob([content],{type:mime}));
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+$('download').onclick=()=>{
+  if(!report)return;
+  if(!mixChanged())return download(bytes,'audio/wav',report.title+'.wav');
+  const y=parts[0].pair.map(a=>new Float64Array(a.length));
+  for(const p of parts)if(audible(p))for(let c=0;c<2;c++){
+    const g=volume(p.db);
+    for(let i=0;i<y[c].length;i++)y[c][i]+=p.pair[c][i]*g;
+  }
+  let peak=0;
+  for(const ch of y)for(const v of ch)peak=Math.max(peak,Math.abs(v));
+  if(peak>.92)for(const ch of y)for(let i=0;i<ch.length;i++)ch[i]*=.92/peak;
+  download(wav(y),'audio/wav',report.title+' - remix.wav');
+};
+$('score').onclick=()=>{
+  if(sourceText!==$('code').value){err('Render your edits before saving the score.');return}
+  const v=config.variant;
+  const suffix=v==='main'?'':'\nconst writtenScore=module.exports;\nif(typeof writtenScore==="function")module.exports=h=>writtenScore({...h,variant:'+JSON.stringify(v)+'});\n';
+  download(sourceText+suffix,'text/javascript',report.title+'.cjs');
+};
+const balance=()=>Object.fromEntries(parts.map(({id,mute,solo,db})=>[id,{mute,solo,db}]));
+$('savepage').onclick=()=>{
+  if(sourceText!==$('code').value){err('Render your score edits before saving this session.');return}
+  const mixer=balance();
+  const payload=JSON.stringify({...config,score:sourceText,mixer}).replace(/</g,'\\u003c');
+  const updated=originalPage.replace($('config').textContent,()=>payload);
+  download(updated,'text/html;charset=utf-8',report.title+' - session.html');
+};
+$('play').onclick=()=>playing?pause():play();
+$('start').onclick=()=>play(0);
+$('seek').oninput=()=>seek(total*+$('seek').value/10000);
+$('mono').onclick=()=>{mono=!mono;paintState($('mono'),mono);if(main)main.channelCount=mono?1:2};
+$('reset').onclick=()=>{for(const p of parts){p.solo=p.mute=false;p.db=0}apply()};
+$('editbutton').onclick=()=>{show('editor',$('editor').hidden);if(!$('editor').hidden)$('editor').scrollIntoView()};
+$('restore').onclick=()=>{$('code').value=config.score;begin()};
+$('render').onclick=()=>begin();
+$('code').oninput=()=>show('unsaved',$('code').value!==sourceText);
+function choose(index){
+  const menu=$('piece');
+  if(selected!==-1){
+    const prior=cache.get(selected)||{};
+    const last=report?{rendered:sourceText,mixer:balance()}:prior;
+    cache.set(selected,{...last,draft:$('code').value});
+  }
+  selected=(index+book.entries.length)%book.entries.length;
+  const item=book.entries[selected],saved=cache.get(selected);
+  config={score:book.scores[item.index],variant:item.variant};
+  $('code').value=saved?.draft??config.score;
+  const last=saved?.rendered??config.score;
+  // A text draft can contain untested changes. Only re-run the last render.
+  show('editor',$('code').value!==last);
+  menu.value=String(selected);
+  $('about').textContent=item.note||'This score and its instruments run entirely on your device.';
+  $('index').textContent='Score '+(selected+1)+' / '+book.entries.length;
+  begin(last,saved?.mixer);
+}
+let delayed;
+window.onresize=()=>{clearTimeout(delayed);delayed=setTimeout(draw,90)};
+if(book){
+  const menu=$('piece');
+  let group,container=menu;
+  book.entries.forEach((item,i)=>{
+    if(item.group!==group){
+      group=item.group;container=menu;
+      if(group){container=el('optgroup','');container.label=group;menu.append(container)}
+    }
+    const option=el('option',item.name);option.value=String(i);container.append(option);
+  });
+  menu.onchange=()=>choose(Number(menu.value));
+  $('next').onclick=()=>choose(selected+1);
+  $('previous').onclick=()=>choose(selected-1);
+  $('note').textContent='Your edits stay in this tab as you switch pieces. Save session exports only the selected score and mix. The room has its own fader.';
+  show('library',true);choose(0);
+}else{$('code').value=config.score;begin()}
+})();
+
+</script></body></html>

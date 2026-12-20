@@ -1,6 +1,6 @@
 # C++ 3D Styles
 
-**[Browse all 630 styles on ChatGPT Sites](https://cpp-3d-styles.petergostev.chatgpt.site/)** · [Explore 15 longer films](films/README.md) · [Watch the 20-second demo](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
+**[Browse all 630 styles on ChatGPT Sites](https://cpp-3d-styles.petergostev.chatgpt.site/)** · [Explore 16 longer films](films/README.md) · [Watch the 20-second demo](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
 
 Coding agents are surprisingly good at making 3D films with C++. They can model a scene, light it, animate it and render every frame. Because the scene is code, you can change the timing of one movement and keep everything else in the shot.
 
@@ -9,6 +9,10 @@ Each style comes with a six-second film, a short recipe for the look and the C++
 [![The style viewer zooms in on a rainy street. A tram passes and its headlamp ripples across the road.](docs/viewer.webp)](https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/demo.mp4)
 
 ## Inside the films
+
+[**Sora in C++**](films/sora-in-cpp/README.md) rebuilds nine scenes from the Sora launch. Follow a wave from a coffee cup to Big Sur, or see how the reflection of a passenger changes as a train passes a wall. [Watch the 45-second film with sound](https://github.com/petergpt/cpp-3d-styles/releases/download/sora-in-cpp-v1.0.0/sora-in-cpp.mp4) or [pick a shot and open its code](films/sora-in-cpp/README.md#the-shots).
+
+[<img src="films/sora-in-cpp/shots/coffee/frame.jpg" width="32%" alt="Two ships sail in a cup of coffee.">](films/sora-in-cpp/shots/coffee/README.md) [<img src="films/sora-in-cpp/shots/paris/frame.jpg" width="32%" alt="A man in a cap and glasses turns towards a window.">](films/sora-in-cpp/shots/paris/README.md) [<img src="films/sora-in-cpp/shots/cliffs/frame.jpg" width="32%" alt="A wave breaks off Big Sur.">](films/sora-in-cpp/shots/cliffs/README.md)
 
 [**Night Shift · 13 short films**](films/night-shift/README.md) runs for 23 minutes and 44 seconds. In one film a conductor has to keep the orchestra together while somebody unwraps a sweet. In another, a dog chases a ball through five paintings. [Pick a film](films/night-shift/README.md#the-films) to download the MP4, find a shot in the edit and see the C++ that draws it and plays the score.
 
@@ -67,6 +71,6 @@ Shots that need Apple Core Graphics, Core Text, or Metal stop with an explanatio
 
 ## Licence
 
-The [MIT licence](LICENSE) covers the code, viewer, skill, recipes, examples, documentation and [original films, frames and soundtracks](films/README.md#licence). Include the copyright and permission notice when distributing copies or substantial portions. Third-party material, including Apple’s footage and audio, is excluded.
+The [MIT licence](LICENSE) covers the code, viewer, skill, recipes, examples, documentation and [original films, frames and soundtracks](films/README.md#licence). Include the copyright and permission notice when distributing copies or substantial portions. Third-party material, including OpenAI’s original footage and Apple’s footage and audio, is excluded.
 
 The [earlier MIT-0 grant](https://github.com/petergpt/cpp-3d-styles/blob/eaf95cbd064ae80239eb92606503886857b27d9c/LICENSE) remains available for the material previously released under it.

@@ -1,0 +1,20 @@
+# Renders, compiler outputs and local checks
+/out/
+*.mp4
+*.wav
+*.rgb
+*.o
+*.part
+*.tmp
+*.dSYM/
+/shots/*/cliffs
+/shots/*/render
+/shots/*/coffee
+/shots/*/candle
+/shots/paris/portrait
+/shots/*/portrait-*
+/shots/*/suv
+/shots/*/train
+/shots/*/tokyo
+/shots/*/tokyo.compile-*
+/shots/*/treadmill

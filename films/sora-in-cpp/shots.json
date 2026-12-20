@@ -1,0 +1,238 @@
+{
+  "fps": 30,
+  "cut": [
+    "coffee",
+    "train",
+    "paris",
+    "candle",
+    "cliffs",
+    "mammoths",
+    "suv",
+    "tokyo",
+    "treadmill"
+  ],
+  "shots": [
+    {
+      "id": "coffee",
+      "title": "Ships in coffee",
+      "file": "01-ships-in-coffee.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 168,
+      "frames": 150,
+      "poster": 39,
+      "format": "rgb24",
+      "command": [
+        "./coffee",
+        "1920",
+        "1080",
+        "{first}",
+        "{count}",
+        "1",
+        "2",
+        "2"
+      ],
+      "sha256": "1d8f8b4c5801a5f9b1539ff06881f9ac12e8a371e62d289a2cc63f84e91b715f",
+      "raw_sha256": "82b14c2feae947b6831d4c917c013b7f188c321a508bd7f5a47abe615f0605b4",
+      "source_first": 0,
+      "source_last": 449
+    },
+    {
+      "id": "train",
+      "title": "Tokyo train reflections",
+      "file": "02-train-reflections.mp4",
+      "width": 1280,
+      "height": 720,
+      "start": 60,
+      "frames": 150,
+      "poster": 70,
+      "format": "rgb24",
+      "command": [
+        "./train",
+        "{first}",
+        "{count}"
+      ],
+      "sha256": "fd8b167f52b14f5a90a838f9c7782dc1a084ca95a2b8add0ffc78d5b1ceb630b",
+      "raw_sha256": "9fa8a6a37f1c679fb57f6c21a2da140bf316a1e4904915ab38bfcbbd3e29523b",
+      "source_first": 0,
+      "source_last": 255
+    },
+    {
+      "id": "paris",
+      "title": "Man by the window",
+      "file": "03-man-by-the-window.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 315,
+      "frames": 150,
+      "poster": 85,
+      "format": "rgb24",
+      "command": [
+        "./portrait",
+        "{first}",
+        "{count}",
+        "1920",
+        "0",
+        "3"
+      ],
+      "sha256": "4505917a3ae991ba9ba93a6e1874cb65003cf9859938ad30c578a47d3ec3fade",
+      "raw_sha256": "381d1844773873e739b76bfb0fc092f70e4bec67377c1eb2844856f743734f58",
+      "source_first": 0,
+      "source_last": 599,
+      "max_batch": 150
+    },
+    {
+      "id": "candle",
+      "title": "The creature and the candle",
+      "file": "04-candle.mp4",
+      "width": 1920,
+      "height": 1088,
+      "start": 15,
+      "frames": 150,
+      "poster": 51,
+      "format": "rgb24",
+      "command": [
+        "./candle",
+        "{first}",
+        "{count}",
+        "1920",
+        "2"
+      ],
+      "sha256": "8c92bd4fe75386a7be8616162ac89a83c2d6f1a186bbd6fa0ca80b5d79fd5bbf",
+      "raw_sha256": "accc1f091ef219e4844e50db21c733b02ef4b4f2d83cb0fb2690dfd6042a1a4c",
+      "source_first": 0,
+      "source_last": 255
+    },
+    {
+      "id": "cliffs",
+      "title": "Big Sur",
+      "file": "05-big-sur.mp4",
+      "width": 1920,
+      "height": 1088,
+      "start": 60,
+      "frames": 150,
+      "poster": 60,
+      "format": "rgb24",
+      "command": [
+        "./cliffs",
+        "{first}",
+        "{count}"
+      ],
+      "sha256": "0a58bf5d4184c0b169f1b052f015d1f6094b3c2e29dc9fc4c60d015a260003c5",
+      "raw_sha256": "cfb1ead3e064330463b0b6c67256f8324e30275d8e715511b002e8ae139e603b",
+      "source_first": 0,
+      "source_last": 255
+    },
+    {
+      "id": "mammoths",
+      "title": "Woolly mammoths",
+      "file": "06-mammoths.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 150,
+      "frames": 150,
+      "poster": 119,
+      "format": "rgb24",
+      "command": [
+        "./render",
+        "{first}",
+        "{count}",
+        "2",
+        "1",
+        "1",
+        "1"
+      ],
+      "sha256": "93a2bc6fa781914ef2a267624fce995498f9c2e32f11dc9863fd821fcd23c56b",
+      "raw_sha256": "dd8a84aba0b3cdc6ac378e48fb9db914d81116dc1fe73c7b8be2f8b00af9d7fa",
+      "source_first": 150,
+      "source_last": 299,
+      "max_batch": 150
+    },
+    {
+      "id": "suv",
+      "title": "Mountain road",
+      "file": "07-mountain-road.mp4",
+      "width": 1280,
+      "height": 720,
+      "start": 360,
+      "frames": 150,
+      "poster": 90,
+      "format": "rgb24",
+      "command": [
+        "./suv",
+        "{first}",
+        "{count}"
+      ],
+      "sha256": "f411b5a31bb07ffd49cbbe7d0a17224e5b5be58f9d7bf4f489deaf2dcffff173",
+      "raw_sha256": "681f2a254afbfe387099630d5c9dfe226a8ee477403e8aac0084a1b30c92529c",
+      "source_first": 0,
+      "source_last": 599,
+      "max_batch": 150
+    },
+    {
+      "id": "tokyo",
+      "title": "Tokyo at night",
+      "file": "08-tokyo-at-night.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 1470,
+      "frames": 150,
+      "poster": 63,
+      "format": "rgb24",
+      "command": [
+        "./tokyo",
+        "{first}",
+        "{count}",
+        "1920"
+      ],
+      "sha256": "9e9c78a30e788de61916d95ce938d28b89f8e5506783b10d4a519fe8643d735a",
+      "raw_sha256": "512ff43b988c8de01d2520e7c070f7023059bc679a01bcae8be814740b408691",
+      "source_first": 1098,
+      "source_last": 1798
+    },
+    {
+      "id": "treadmill",
+      "title": "Running backwards",
+      "file": "09-treadmill.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 0,
+      "frames": 150,
+      "poster": 72,
+      "format": "gray",
+      "command": [
+        "./treadmill",
+        "{first}",
+        "{count}",
+        "0",
+        "5"
+      ],
+      "sha256": "dc60d2ae20151246b9497eaf1f07e52bb68fe0ceb5f4fd4e69d98084a8e2e95c",
+      "raw_sha256": "01bb6ef7ba3e443e90073af055c99db27d01688c3f32b12aa0db7c96fb57092f",
+      "source_first": 0,
+      "source_last": 598,
+      "max_batch": 150
+    },
+    {
+      "id": "tokyo-wide",
+      "title": "Tokyo, wide walk",
+      "file": "extra-tokyo-wide.mp4",
+      "width": 1920,
+      "height": 1080,
+      "start": 360,
+      "frames": 150,
+      "poster": 38,
+      "format": "rgb24",
+      "command": [
+        "./tokyo",
+        "{first}",
+        "{count}",
+        "1920"
+      ],
+      "sha256": "5801d4473237f35e36946d9a832b3d3e6b72c5933e5cce0daebfaa09584e9cb2",
+      "raw_sha256": "707722cfe34ad3c17a4b68713651c64c2ff2d165e5ae76cc702c2ab6408f0875",
+      "source_first": 0,
+      "source_last": 1097
+    }
+  ]
+}

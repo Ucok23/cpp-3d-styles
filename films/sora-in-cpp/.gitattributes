@@ -1,0 +1,3 @@
+*.h linguist-language=C++
+*.hpp linguist-language=C++
+music/engine.cjs linguist-generated=true
