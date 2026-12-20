@@ -1,0 +1,152 @@
+#pragma once
+#include "geometry.hpp"
+inline V distantRock(V p,V lit,u32 mat,float pixel){
+ float x=p.x,y=p.y,z=p.z;
+ float value=dot(lit,V(.229f,.652f,.119f))/173;
+ float broad=fb(p*.043f,4);
+ float m=fb(p*.156f,4),a=fb(p*.39f,4),b=fb(p*.91f,3);
+ float rain=fb(V(x*.214f,y*.084f,z*.057f),4);
+ float vertical=fb(V(x*.49f,y*.18f,z*.088f),3);
+ float fiss=bell(ridges(.172f*(x+.47f*z+.11f*y+1.91f*m+.47f*a))*14);
+ float slab=bell(ridges(.138f*(x-.71f*z-.08f*y+.54f*rain+1.1f*m))*14);
+ if(mat==TALUS){
+  V c=lit;
+  c*=1+.18f*rain+.15f*m+.13f*b+.13f*vertical-.27f*fiss-.24f*slab;
+  c+=V(39,28,17)*gate(x,-117,-54,26)*S(669,715,y);
+  c+=V(31,23,11)*S(.32f,.78f,m+rain*.46f);
+  c*=1-.64f*S(4.9f,.21f,z+1.83f*m+.27f*b);
+  return c;
+ }
+ if(mat==MOOR){
+  V c=lit;
+  c*=1+.087f*vertical+.16f*broad+.12f*a+.09f*m;
+  float wall=gate(x,-571,-413,53)*S(556,527,y);
+  float grass=S(-.39f,.28f,broad+.46f*rain+.29f*m);
+  c+=V(11,24,-3)*grass*S(535,590,y);
+  c+=V(13,22,8)*wall*grass;
+  c*=1-.48f*wall*S(0,.41f,rain+.57f*vertical);
+  c*=1-.59f*S(-497,-371,x)*S(551,587,y);
+  c*=1-.34f*S(-429,-384,x)*S(532,554,y);
+  c*=1+.13f*rain+.073f*vertical+.07f*slab;
+  c+=V(13,25,2)*S(.12f,.68f,broad+.39f*rain);
+  c+=V(35,31,14)*S(-559,-647,x)*S(48,64,z);
+  c*=1-.47f*S(-421,-363,x)*S(535,580,y);
+  float bluff=gate(x,-541,-397,44)*S(557,538,y);
+  V shale=mix(V(64,38,29),V(155,86,47),S(-.41f,.59f,vertical+.51f*m+.42f*rain));
+  shale*=.87f+.32f*value+.31f*a+.21f*b-.29f*fiss-.22f*slab;
+  c=mix(c,shale,.57f*bluff);
+  c+=V(32,11,4)*S(533,578,y)*S(-440,-536,x)*S(39,58,z);
+  float summit=gate(x,-564,-503,44)*S(552,579,y)*S(54,69,z);
+  V clay=mix(V(108,52,26),V(167,86,34),S(-.48f,.46f,m+.49f*rain));
+  c=mix(c,clay,.81f*summit);
+  return c;
+ }
+ if(mat==INLET){
+  float shade=sat(.47f+.61f*rain+.37f*vertical+.41f*broad);
+  float rock=S(35,14,z+4.6f*broad+1.7f*m);
+  V lush=mix(V(26,27,16),V(44,54,33),sat(.47f+.64f*m+.51f*broad));
+  V stone=mix(V(46,47,46),V(116,114,107),shade);
+  float grey=S(-105,-121,x)*S(465,563,y);
+  stone=mix(stone,V(127,93,68)*(.68f+.39f*rain+.31f*vertical),.49f*grey);
+  V c=mix(lush,stone,rock);
+  c*=.64f+.59f*sat(value);
+  float stria=bell(ridges((x+1.16f*z+.51f*y+1.27f*m+.67f*a)*.19f)*9.7f);
+  c*=1+.24f*m+.19f*a+.14f*vertical-.28f*stria*rock-.29f*slab;
+  c+=V(18,19,21)*S(.2f,.79f,rain+.71f*vertical+.47f*slab)*rock;
+  c*=1-.21f*S(9,2,z+2.4f*m);
+  return c;
+ }
+ if(mat==CAPE){
+  float seam=x+.33f*(z-21)+.094f*(y-767)+1.61f*m+.67f*a+1.97f*broad;
+  float cut=bell((seam-135)/1.17f)*sat(.64f+.47f*rain+.73f*broad);
+  float cross=bell((x-.66f*z+.26f*y-342+.76f*rain+.72f*a)/1.63f);
+  float lower=S(11,3.9f,z+2.74f*broad+1.26f*m);
+  float wet=S(6,1,z+1.41f*m+.61f*b);
+  float dark=sat(.57f+.39f*rain+.44f*vertical+.51f*m);
+  V salt=mix(V(192,138,72),V(244,192,112),sat(.21f+.83f*value+.31f*rain));
+  V iron=mix(V(89,44,23),V(185,102,51),dark);
+  V c=mix(salt,iron,lower);
+  c+=V(24,16,9)*S(7,23,z);
+  c*=.79f+.24f*sat(.21f+value)+.113f*rain+.097f*m+.066f*a+.089f*vertical;
+  c*=1.f-.61f*cut-.41f*cross-.18f*fiss-.42f*wet-.13f*slab;
+  float joint=bell((x-.24f*z-157+.93f*rain+1.24f*vertical)/1.41f);
+  c*=1-.39f*joint;
+  c+=V(13,3,-7)*S(3,11,z);
+  float shade=gate(x,144,176,16)*S(31,9,z+2.1f*rain);
+  c=mix(c,V(233,151,54)*(.91f+.23f*vertical+.14f*a),.41f*shade);
+  c+=V(36,21,3)*S(5,27,z)*sat(.63f+.39f*rain+.37f*vertical);
+  c*=1+.08f*m+.056f*vertical;
+  c+=V(28,13,1)*S(.17f,.64f,vertical+.59f*b)*S(31,17,z);
+  c*=1-.56f*gate(x,159,177,7)*S(28,6,z)*S(-.27f,.34f,rain);
+  c-=V(5,22,18)*S(133,207,c.y);
+  c+=V(21,9,-2)*S(21,6,z)*S(39,112,c.x);
+  return c;
+ }
+ // The younger cap is a yellow sandstone. The west slope has a low,
+ // ochre ground cover, with much brighter, weathered stone beside it.
+ float plane=x+.77f*z-12.9f+1.63f*m+2.41f*broad+.44f*a;
+ float groove=bell(plane/6.34f)*S(845,797,y);
+ float foot=S(23,9,z+3.7f*broad+1.31f*m);
+ float crown=S(59,76,z+2.91f*m);
+ float west=S(-47,-112,x-.03f*z);
+ float verticalCrack=S(-37,1,x+.69f*(z-33)+2.31f*m);
+ float grass=1-S(-62,-41,x-.41f*(z-28)+4.31f*broad+1.41f*m);
+ float shoulder=S(-121,-104,x+3.47f*m);
+ float clayLevel=S(9,30,z+2.1f*m);
+ float shadow=bell((x+69+.113f*z+1.86f*broad+1.73f*m)/7.1f)*S(49,13,z);
+ float recess=S(14,44,x)*S(21,6,z+3.73f*m);
+ float golden=gate(x,-43,3,17)*S(56,25,z);
+ float light=sat(.24f+.68f*value+.21f*broad+.29f*rain);
+ V pasture=mix(V(153,86,34),V(219,160,65),sat(.49f+.37f*broad+.23f*m+.27f*rain));
+ pasture+=V(17,37,8)*west*S(48,23,z);
+ V mineral=mix(V(196,130,53),V(251,205,126),light);
+ mineral+=V(17,16,12)*verticalCrack;
+ V amber=mix(V(164,100,37),V(237,165,71),sat(.49f+.61f*rain+.29f*m));
+ mineral=mix(mineral,amber,.81f*golden*S(.23f,.53f,broad+.47f*m));
+ V c=mix(mineral,pasture,grass*(1-.57f*foot)*(1-.33f*crown));
+ c=mix(c,V(236,200,146)*(.86f+.14f*m+.14f*vertical),foot*west*.73f);
+ c=mix(c,V(58,68,31)*(.82f+.18f*rain+.29f*m),.91f*(1-shoulder)*S(76,48,z));
+ float top=gate(x,-55,-3,25)*S(70,76,z+1.63f*m);
+ c+=V(56,54,34)*top;
+ c*=.84f+.21f*light+.081f*rain+.069f*m+.051f*a+.037f*b+.081f*vertical;
+ float outcrop=1-grass;
+ float shelfFace=gate(x,-47,1,11)*gate(z,9,41,6);
+ V salt=V(254,215,149)*(.97f+.073f*rain+.056f*m+.049f*a+.067f*vertical);
+ float weathering=S(-.31f,.17f,broad-.24f*m+.18f*rain);
+ c=mix(c,salt,shelfFace*(.51f+.37f*weathering));
+ c*=1-.79f*shadow-.069f*slab-.11f*fiss-.051f*grass*S(.1f,.53f,vertical+.49f*a);
+ c*=1-.71f*groove*(.47f+.57f*S(68,16,z));
+ c*=1-.77f*recess*(.49f+.47f*S(.42f,-.56f,vertical));
+ c*=1-.66f*S(7.9f,.67f,z+1.42f*m+1.73f*vertical);
+ c+=V(33,21,11)*S(.37f,.86f,vertical+.37f*broad+.36f*a)*outcrop;
+ c+=V(19,14,5)*outcrop*pulse(z,27,18);
+ float mantle=gate(x,-111,-28,34)*S(15,49,z);
+ c+=V(13,9,-13)*mantle;
+ c*=1+.079f*a+.061f*vertical+.079f*rain;
+ c=c*V(1.02f,.97f,.926f);
+ c+=V(17,24,-4)*S(-66,-121,x)*S(41,12,z);
+ c+=V(31,19,3)*gate(x,-42,2,9)*S(34,18,z);
+ float dark=bell((x+.27f*z-24.71f+1.11f*rain)/6.1f)*S(75,24,z);
+ c*=1-.41f*dark;
+ float chalk=S(65,77,z+1.28f*m)*S(-38,-17,x+2.39f*broad);
+ c+=V(29,26,11)*chalk;
+ float gully=bell((x+.61f*z-8.1f+1.61f*m)/1.81f);
+ c*=1-.43f*gully;
+ float prairie=gate(x,-89,-41,17)*S(24,57,z+4.1f*m);
+ V ochre=V(189,127,52)*(.99f+.081f*a+.19f*rain+.14f*broad+.093f*vertical);
+ c=mix(c,ochre,.69f*prairie);
+ c+=V(16,11,3)*gate(x,-135,-83,23)*S(12,32,z)*S(41,135,c.x);
+ float lip=gate(x,-48,15,13)*S(58,65,z+2.41f*m);
+ c+=V(19,16,9)*lip;
+ float corbel=bell((x+.34f*z+6.3f+2.74f*rain)/5.17f)*S(815,758,y)*S(44,13,z);
+ c*=1-.37f*corbel;
+ c+=V(31,27,17)*outcrop*pulse(x,13,27)*pulse(z,21,17);
+ c*=1-.34f*bell((x+.53f*z-34+3.29f*m)/2.69f)*S(65,21,z);
+ float olive=gate(x,-133,-92,26)*S(1,28,z);
+ c+=V(31,17,1)*olive*(.74f+.36f*rain+.46f*vertical);
+ c-=V(4,17,17)*S(-109,-68,x)*S(41,134,c.x);
+ c*=1-.19f*S(-51,-21,x)*S(-.09f,-.56f,broad+.47f*a+.34f*rain);
+ float cleft=bell((x+.63f*z-11.74f+1.43f*m+.37f*a)/2.61f);
+ c+=V(16,14,6)*cleft*groove*S(21,54,z);
+ return c;
+}
